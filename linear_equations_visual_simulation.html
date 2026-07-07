@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Linear Equations Visual Simulation</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f4f7fb}
+canvas{background:white;border:2px solid #333;margin:20px}
+button{padding:10px 18px;font-size:16px}
+</style>
+</head>
+<body>
+<h1>Linear Equations Visual Simulation</h1>
+<p>Observe how two linear equations intersect to give the solution.</p>
+
+<canvas id="graph" width="600" height="500"></canvas>
+<br>
+<button onclick="animateLines()">Animate Lines</button>
+
+<h2 id="result"></h2>
+
+<script>
+const canvas=document.getElementById("graph");
+const ctx=canvas.getContext("2d");
+
+let t=0;
+
+function drawAxes(){
+ctx.clearRect(0,0,600,500);
+ctx.strokeStyle="black";
+ctx.beginPath();
+ctx.moveTo(300,20);ctx.lineTo(300,480);
+ctx.moveTo(20,250);ctx.lineTo(580,250);
+ctx.stroke();
+
+ctx.fillStyle="black";
+for(let i=-10;i<=10;i++){
+ ctx.fillText(i,300+i*25,265);
+ ctx.fillText(-i,305,250-i*25);
+}
+}
+
+function drawLine(m,b,color){
+ctx.strokeStyle=color;
+ctx.lineWidth=3;
+ctx.beginPath();
+let x=-10;
+let y=m*x+b;
+ctx.moveTo(300+x*25,250-y*25);
+for(x=-10;x<=10;x++){
+ y=m*x+b;
+ ctx.lineTo(300+x*25,250-y*25);
+}
+ctx.stroke();
+}
+
+function simulate(){
+drawAxes();
+drawLine(2,1,"blue");
+drawLine(-1,4,"red");
+
+let x=1;
+let y=3;
+ctx.fillStyle="green";
+ctx.beginPath();
+ctx.arc(300+x*25,250-y*25,8,0,2*Math.PI);
+ctx.fill();
+
+document.getElementById("result").innerHTML=
+"Solution: x = 1, y = 3 (Intersection Point)";
+}
+
+function animateLines(){
+let step=0;
+let timer=setInterval(()=>{
+drawAxes();
+drawLine(2,1+step/20,"blue");
+drawLine(-1,4-step/20,"red");
+step++;
+if(step>20){
+clearInterval(timer);
+simulate();
+}
+},50);
+}
+
+simulate();
+</script>
+</body>
+</html>
